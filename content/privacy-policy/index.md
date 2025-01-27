@@ -4,7 +4,7 @@ date: 2023-10-06T11:58:42+05:30
 lastmod: 2023-10-06T11:58:42+05:30
 draft: false
 author: 'Vipin Kumar Madhaan'
-authorLink: 'https://ivipin.com/about'
+authorLink: 'https://ivipin.pages.dev/about'
 description: ''
 postFooter: false
 comment: false

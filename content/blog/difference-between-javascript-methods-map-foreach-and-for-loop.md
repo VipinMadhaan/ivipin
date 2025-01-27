@@ -4,7 +4,7 @@ date: 2024-02-02T00:00:00+05:30
 lastmod: 2024-02-02T00:00:00+05:30
 draft: false
 author: 'Vipin Kumar Madhaan'
-authorLink: 'https://ivipin.com/about'
+authorLink: 'https://ivipin.pages.dev/about'
 description: 'Understanding the Key Differences Between JavaScript methods map, forEach, and for Loop'
 tags: ['JavaScript']
 categories: ['Development']

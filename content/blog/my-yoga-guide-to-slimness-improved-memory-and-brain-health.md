@@ -7,7 +7,7 @@ pinned: true
 pinnedWeight: 1
 # featured: true
 author: 'Vipin Kumar Madhaan'
-authorLink: 'https://ivipin.com/about'
+authorLink: 'https://ivipin.pages.dev/about'
 description: '' 
 tags: ['Health']
 categories: ['Health']

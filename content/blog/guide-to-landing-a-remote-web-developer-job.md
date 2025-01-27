@@ -4,7 +4,7 @@ date: 2024-02-11T00:00:00+05:30
 lastmod: 2024-02-11T00:00:00+05:30
 draft: false
 author: 'Vipin Kumar Madhaan'
-authorLink: 'https://ivipin.com/about'
+authorLink: 'https://ivipin.pages.dev/about'
 description: 'How to land a remote job as a experinced developer'
 tags: ['Career']
 categories: ['Career']

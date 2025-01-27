@@ -6,5 +6,5 @@ social:
   twitter: VipinMadhaan
   linkedin: VipinMadhaan
   email: Vipin.Madhaan@gmail.com
-  website: https://ivipin.com/
+  website: https://ivipin.pages.dev/
 ---

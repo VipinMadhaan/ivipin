@@ -4,7 +4,7 @@ date: 2023-10-06T00:00:00+05:30
 lastmod: 2023-10-06T00:00:00+05:30
 draft: false
 author: 'Vipin Kumar Madhaan'
-authorLink: 'https://ivipin.com/about'
+authorLink: 'https://ivipin.pages.dev/about'
 description: 'Guide to write JavaScript GET or POST Ajax API requests without jQuery.'
 # featuredImage: '/javascript.svg'
 tags: ['JavaScript', 'Ajax']

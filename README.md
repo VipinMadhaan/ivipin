@@ -2,7 +2,7 @@
 
 # My Portfolio Website
 
-Hi 👋 This is the code of my personal portfolio website([ivipin.com](https://ivipin.com)) where you can find all my blog posts and private projects and other information about me.
+Hi 👋 This is the code of my personal portfolio website([ivipin.pages.dev](https://ivipin.pages.dev)) where you can find all my blog posts and private projects and other information about me.
 
 ## Used Technologies
 
