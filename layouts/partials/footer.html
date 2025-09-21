@@ -1,0 +1,166 @@
+{{- $baseURL := $.Site.BaseURL }}
+<footer class="glass shadow-md shadow-black/20 hover:shadow-xl border-t border-neutral-100 dark:border-neutral-800 transition-all duration-300">
+  <div class="container-modern py-12">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+      
+      <!-- Brand & Description -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="w-8 h-8 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.3l-48-40a8,8,0,0,1,0-12.3l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.3l48-40a8,8,0,0,0,0-12.3ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"></path>
+            </svg>
+          </div>
+          <span class="font-semibold">{{ with .Site.Params.brand }}{{ . }}{{ else }}{{ $.Site.Title }}{{ end }}</span>
+        </div>
+        <p class="mb-6 max-w-md text-neutral-600 dark:text-neutral-400">
+          {{ with .Site.Params.description }}{{ . }}{{ else }}Full-stack developer passionate about creating exceptional web experiences. Specializing in modern web technologies and scalable solutions.{{ end }}
+        </p>
+        <div class="flex items-center gap-4">
+          {{- with .Site.Params.social.github }}
+          <a href="https://github.com/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             aria-label="GitHub Profile"
+             class="btn-ghost p-2 transition-transform duration-200 ease-in-out hover:scale-105">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+          
+          {{- with .Site.Params.social.linkedin }}
+          <a href="https://linkedin.com/in/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             aria-label="LinkedIn Profile"
+             class="btn-ghost p-2 transition-transform duration-200 ease-in-out hover:scale-105">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+          
+          {{- with .Site.Params.social.twitter }}
+          <a href="https://x.com/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             aria-label="X Profile"
+             class="btn-ghost p-2 transition-transform duration-200 ease-in-out hover:scale-105">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+          
+          {{- with .Site.Params.social.email }}
+          <a href="mailto:{{ . }}" 
+             aria-label="Email Contact"
+             class="btn-ghost p-2 transition-transform duration-200 ease-in-out hover:scale-105">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h3 class="mb-4 font-semibold text-neutral-900 dark:text-neutral-100">Quick Links</h3>
+        <ul class="space-y-3">
+          <li>
+            <a href="{{ $baseURL }}" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Home
+            </a>
+          </li>
+          {{- range .Site.Menus.main }}
+          {{- if not .HasChildren }}
+          <li>
+            <a href="{{ .URL | absURL }}" 
+               class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
+               {{ if not (hasPrefix (.URL | absURL) $baseURL) }}target="_blank" rel="noopener noreferrer"{{ end }}>
+              {{ .Name }}
+            </a>
+          </li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </div>
+
+      <!-- More Links -->
+      <div>
+        <h3 class="mb-4 font-semibold text-neutral-900 dark:text-neutral-100">More</h3>
+        <ul class="space-y-3">
+          {{- with .Site.Params.social.email }}
+          <li>
+            <a href="mailto:{{ . }}" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Get In Touch
+            </a>
+          </li>
+          {{- end }}
+          {{- if .Site.LanguagePrefix }}
+          <li>
+            <a href="{{ .Site.LanguagePrefix }}/privacy/" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="{{ .Site.LanguagePrefix }}/terms/" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Terms of Service
+            </a>
+          </li>
+          {{- else }}
+          <li>
+            <a href="/privacy/" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="/terms/" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              Terms of Service
+            </a>
+          </li>
+          {{- end }}
+          {{- with .OutputFormats.Get "RSS" }}
+          <li>
+            <a href="{{ .Permalink }}" target="_blank" rel="noopener noreferrer" class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+              RSS Feed
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-12 pt-8 border-t border-neutral-200 dark:border-neutral-700">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm text-neutral-600 dark:text-neutral-400">
+          © {{ now.Format "2006" }} {{ with .Site.Params.brand }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6 text-sm">
+          {{- with .OutputFormats.Get "RSS" }}
+          <a href="{{ .Permalink }}" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+            RSS Feed
+          </a>
+          {{- end }}
+          <a href="/sitemap.xml" 
+             target="_blank" 
+             rel="noopener noreferrer" 
+             class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200">
+            Sitemap
+          </a>
+          {{- if .Site.Params.poweredBy }}
+          <span class="text-neutral-500 dark:text-neutral-500">
+            Powered by <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer" class="hover:text-primary-600 dark:hover:text-primary-400">Hugo</a>
+          </span>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,149 @@
+{{ define "content" }}
+<article class="max-w-4xl mx-auto">
+  
+  <!-- Header -->
+  <header class="mb-12 text-center">
+    <div class="space-y-4">
+      {{- if .Params.tags }}
+      <div class="flex flex-wrap justify-center gap-2">
+        {{- range .Params.tags }}
+        <span class="px-3 py-1 text-sm bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-full">
+          {{ . }}
+        </span>
+        {{- end }}
+      </div>
+      {{- end }}
+      
+      <h1 class="max-w-3xl mx-auto">{{ .Title }}</h1>
+      
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-neutral-600 dark:text-neutral-400">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"></path>
+          </svg>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">
+            {{ .Date.Format "January 2, 2006" }}
+          </time>
+        </div>
+        
+        {{- if .Params.author }}
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path>
+          </svg>
+          <span>{{ .Params.author }}</span>
+        </div>
+        {{- end }}
+        
+        {{- if .ReadingTime }}
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"></path>
+          </svg>
+          <span>{{ .ReadingTime }} min read</span>
+        </div>
+        {{- end }}
+      </div>
+    </div>
+  </header>
+
+  <!-- Featured Image -->
+  {{- if .Params.image }}
+  <div class="mb-12">
+    <img src="{{ .Params.image | absURL }}" 
+         alt="{{ .Title }}" 
+         class="w-full h-64 md:h-96 object-cover rounded-2xl shadow-lg">
+  </div>
+  {{- end }}
+
+  <!-- Content -->
+  <div class="prose-modern">
+    {{ .Content }}
+  </div>
+
+  <!-- Author Bio -->
+  {{- if .Params.author }}
+  <div class="mt-16 p-8 glass-card">
+    <div class="flex items-start gap-6">
+      <div class="w-16 h-16 bg-gradient-to-br from-primary-400 to-primary-600 rounded-full flex items-center justify-center text-white font-bold text-xl">
+        {{ substr .Params.author 0 1 | upper }}
+      </div>
+      <div class="flex-grow">
+        <h3 class="mb-2 font-semibold text-lg">{{ .Params.author }}</h3>
+        <p class="text-neutral-600 dark:text-neutral-400 mb-4">
+          {{ with .Params.author_bio }}{{ . }}{{ else }}Passionate developer sharing insights about web development and technology.{{ end }}
+        </p>
+        <div class="flex items-center gap-4">
+          {{- with .Site.Params.social.github }}
+          <a href="https://github.com/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-neutral-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+          {{- with .Site.Params.social.linkedin }}
+          <a href="https://linkedin.com/in/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-neutral-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+          {{- with .Site.Params.social.twitter }}
+          <a href="https://x.com/{{ . }}" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="text-neutral-500 hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M214.75,211.71l-62.6-98.38,61.77-67.95a8,8,0,0,0-11.84-10.76L143.24,99.34,102.75,35.71A8,8,0,0,0,96,32H48a8,8,0,0,0-6.75,12.3l62.6,98.37-61.77,68a8,8,0,1,0,11.84,10.76l58.84-64.72,40.49,63.63A8,8,0,0,0,160,224h48a8,8,0,0,0,6.75-12.29Z"></path>
+            </svg>
+          </a>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{- end }}
+
+  <!-- Navigation -->
+  <nav class="mt-16 flex flex-col sm:flex-row justify-between items-start gap-8">
+    {{- with .PrevInSection }}
+    <a href="{{ .Permalink }}" class="group flex-1 text-left">
+      <div class="glass-card hover:scale-[1.02] transition-all duration-300">
+        <div class="flex items-center gap-3 mb-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"></path>
+          </svg>
+          <span>Previous Post</span>
+        </div>
+        <h3 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+          {{ .Title }}
+        </h3>
+      </div>
+    </a>
+    {{- end }}
+    
+    {{- with .NextInSection }}
+    <a href="{{ .Permalink }}" class="group flex-1 text-right">
+      <div class="glass-card hover:scale-[1.02] transition-all duration-300">
+        <div class="flex items-center justify-end gap-3 mb-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <span>Next Post</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+          </svg>
+        </div>
+        <h3 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+          {{ .Title }}
+        </h3>
+      </div>
+    </a>
+    {{- end }}
+  </nav>
+
+</article>
+{{ end }}

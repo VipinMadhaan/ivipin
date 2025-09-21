@@ -1,0 +1,20 @@
+{{- $title := .Title -}}
+{{- $siteTitle := .Site.Title -}}
+
+{{- if .IsHome -}}
+  {{- $title = $siteTitle -}}
+{{- else if eq .Kind "section" -}}
+  {{- if eq .Section "blog" -}}
+    {{- $title = printf "Blog | %s" $siteTitle -}}
+  {{- else -}}
+    {{- $title = printf "%s | %s" .Title $siteTitle -}}
+  {{- end -}}
+{{- else if eq .Kind "page" -}}
+  {{- $title = printf "%s | %s" .Title $siteTitle -}}
+{{- else if eq .Kind "taxonomy" -}}
+  {{- $title = printf "%s | %s" .Title $siteTitle -}}
+{{- else if eq .Kind "term" -}}
+  {{- $title = printf "%s | %s" .Title $siteTitle -}}
+{{- end -}}
+
+{{- $title -}}
