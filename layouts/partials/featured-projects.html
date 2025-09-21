@@ -1,0 +1,97 @@
+{{- $projects := .Site.Data.projects.projects }}
+{{- $featuredProjects := slice }}
+{{- range $projects }}
+  {{- if .featured }}
+    {{- $featuredProjects = $featuredProjects | append . }}
+  {{- end }}
+{{- end }}
+
+{{- $count := 2 }}
+{{- $title := "Featured Projects" }}
+{{- $hideLink := false }}
+
+<div class="space-y-8">
+  <div class="text-center space-y-4">
+    <h2 class="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white">
+      {{ $title }}
+    </h2>
+    <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+      A selection of projects that showcase my expertise and passion for
+      development
+    </p>
+  </div>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    {{- range first $count $featuredProjects }}
+    <div class="card-modern cursor-pointer h-full hover:scale-105 transition-all duration-300">
+      <div class="p-6 space-y-4">
+        <!-- Project Header -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">
+              {{ .title }}
+            </h3>
+            <span class="px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-md text-xs font-medium">
+              {{ .category }}
+            </span>
+          </div>
+
+          <p class="text-neutral-600 dark:text-neutral-300">
+            {{ .description }}
+          </p>
+
+          <!-- Technologies -->
+          <div class="flex flex-wrap gap-1">
+            {{- range first 3 .technologies }}
+            <span class="px-2 py-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 rounded text-xs">
+              {{ . }}
+            </span>
+            {{- end }}
+          </div>
+
+          <!-- Links -->
+          {{- if .links }}
+          <div class="flex items-center gap-4 pt-2">
+            {{- if .links.github }}
+            <a href="{{ .links.github }}" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
+               aria-label="GitHub Repository">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"></path>
+              </svg>
+            </a>
+            {{- end }}
+            
+            {{- if .links.demo }}
+            <a href="{{ .links.demo }}" 
+               target="_blank" 
+               rel="noopener noreferrer"
+               class="text-neutral-600 dark:text-neutral-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors duration-200"
+               aria-label="Live Demo">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
+              </svg>
+            </a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- if not $hideLink }}
+  <div class="text-center">
+    <a href="/projects/" 
+       class="btn-secondary inline-flex items-center gap-2 px-6 py-3 rounded-lg hover:scale-105 transition-transform duration-200">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M216,64H176L164.42,52.42A15.9,15.9,0,0,0,153.17,48H102.83a15.9,15.9,0,0,0-11.25,4.42L80,64H40A16,16,0,0,0,24,80V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V80A16,16,0,0,0,216,64Z"></path>
+      </svg>
+      View All Projects
+    </a>
+  </div>
+  {{- end }}
+</div>

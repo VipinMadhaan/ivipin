@@ -1,0 +1,350 @@
+{{ define "main" }}
+{{- $profile := .Site.Data.profile }}
+
+<div class="max-w-4xl mx-auto py-16 px-4 md:px-8 space-y-8">
+  <!-- Header -->
+  <div class="text-center space-y-4">
+    <h1 class="text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white">{{ .Title }}</h1>
+    <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+      {{ .Params.description }}
+    </p>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400">Last updated: {{ .Date.Format "January 2, 2006" }}</p>
+  </div>
+
+  <!-- Terms of Service Content -->
+  <div class="space-y-8">
+    <!-- Introduction -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,192H64V64H192Z"/>
+          </svg>
+          Agreement to Terms
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Welcome to ivipin.com ("the Website"), the professional portfolio and service platform of Vipin Kumar Madhaan ("I," "me," or "my"). These Terms of Service ("Terms") govern your use of my website and any services provided through it.
+        </p>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          By accessing or using my website, you agree to be bound by these Terms and my Privacy Policy. If you disagree with any part of these terms, please do not use my website or services.
+        </p>
+      </div>
+    </div>
+
+    <!-- Services Overview -->
+    <div class="card-modern p-6">
+      <div class="space-y-6">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,56H56V56h48ZM200,40H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,56H152V56h48ZM104,136H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,56H56V152h48ZM200,136H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,56H152V152h48Z"/>
+          </svg>
+          Services Provided
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Through this website, I offer professional software development and consulting services, including but not limited to:
+        </p>
+        <div class="grid gap-4 md:grid-cols-2">
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">Web Application Development</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">Software Architecture Consulting</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">Technical Code Reviews</span>
+            </li>
+          </ul>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">DevOps & Cloud Solutions</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">Performance Optimization</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">Technical Mentoring</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Responsibilities -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+          </svg>
+          User Responsibilities
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          When using my website and services, you agree to:
+        </p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              Use the website and services only for lawful purposes and in accordance with these Terms
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              Provide accurate and complete information when contacting me or requesting services
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              Respect intellectual property rights and not attempt to reverse engineer or copy protected content
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              Not engage in any activity that could harm the website's functionality or security
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Service Terms -->
+    <div class="card-modern p-6">
+      <div class="space-y-6">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216V40a15.86,15.86,0,0,1,8.12-13.95,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>
+          </svg>
+          Service Terms & Conditions
+        </h2>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">Project Engagement</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Consultation:</strong> Initial consultations help determine project scope, timeline, and costs
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Proposals:</strong> Detailed written proposals outline deliverables, timelines, and payment terms
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Agreements:</strong> Separate service agreements govern each project engagement
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">Payment & Billing</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                Payment terms are specified in individual project agreements
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                Late payment fees may apply for overdue invoices
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M24,128A72.08,72.08,0,0,1,96,56H204.69L194.34,45.66a8,8,0,0,1,11.32-11.32l24,24a8,8,0,0,1,0,11.32l-24,24a8,8,0,0,1-11.32-11.32L204.69,72H96a56.06,56.06,0,0,0-56,56,8,8,0,0,1-16,0Zm200-8a8,8,0,0,0-8,8,56.06,56.06,0,0,1-56,56H51.31l10.35-10.34a8,8,0,0,0-11.32-11.32l-24,24a8,8,0,0,0,0,11.32l24,24a8,8,0,0,0,11.32-11.32L51.31,200H160a72.08,72.08,0,0,0,72-72A8,8,0,0,0,224,120Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                Refunds are handled according to individual project agreements
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intellectual Property -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/>
+          </svg>
+          Intellectual Property
+        </h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          <div class="space-y-3">
+            <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">My Content</h3>
+            <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              All content on this website, including text, images, code examples, and design elements, is protected by copyright and other intellectual property laws.
+            </p>
+          </div>
+          <div class="space-y-3">
+            <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">Client Work</h3>
+            <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Intellectual property rights for client work are typically transferred upon full payment, as specified in individual project agreements.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Disclaimers -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/>
+          </svg>
+          Disclaimers & Limitations
+        </h2>
+        <div class="space-y-4 text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <p>
+            <strong class="text-neutral-900 dark:text-white">Service Availability:</strong> 
+            While I strive to maintain website availability, I cannot guarantee uninterrupted access or error-free operation.
+          </p>
+          <p>
+            <strong class="text-neutral-900 dark:text-white">Professional Advice:</strong> 
+            Information on this website is for general purposes only and should not be considered as professional advice for your specific situation.
+          </p>
+          <p>
+            <strong class="text-neutral-900 dark:text-white">Third-Party Links:</strong> 
+            This website may contain links to third-party websites. I am not responsible for their content or privacy practices.
+          </p>
+          <p>
+            <strong class="text-neutral-900 dark:text-white">Limitation of Liability:</strong> 
+            My liability for any claims related to the use of this website or my services is limited to the amount paid for specific services, as outlined in project agreements.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Changes to Terms -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/>
+          </svg>
+          Changes to Terms
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          I reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting to this website. Your continued use of the website after changes constitutes acceptance of the new terms.
+        </p>
+        <div class="bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 rounded-lg p-4">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-amber-600 dark:text-amber-400 flex-shrink-0" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/>
+            </svg>
+            <div>
+              <h4 class="font-semibold text-amber-800 dark:text-amber-200">Stay Updated</h4>
+              <p class="text-sm text-amber-700 dark:text-amber-300">Please review these terms periodically for any changes. The "Last updated" date at the top indicates when terms were last modified.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+          </svg>
+          Questions About These Terms?
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          If you have questions about these Terms of Service or need clarification on any provisions, please contact me:
+        </p>
+        <div class="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+          <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+          </svg>
+          <div>
+            <p class="font-semibold text-neutral-900 dark:text-white">Email</p>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ $profile.email | default "contact@example.com" }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="card-modern p-8 text-center bg-gradient-to-r from-primary-50/50 to-purple-50/50 dark:from-primary-950/20 dark:to-purple-950/20">
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <svg class="w-12 h-12 mx-auto text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM192,192H64V64H192Z"/>
+          </svg>
+          <h3 class="text-xl font-semibold text-neutral-900 dark:text-white">Ready to Work Together?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+            Now that you understand the terms, let's discuss your project requirements and how I can help bring your vision to life.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact" class="btn-primary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216V40a15.86,15.86,0,0,1,8.12-13.95,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/>
+            </svg>
+            Start a Project
+          </a>
+          <a href="/" class="btn-secondary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"/>
+            </svg>
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ end }}

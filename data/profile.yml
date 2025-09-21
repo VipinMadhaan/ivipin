@@ -1,0 +1,36 @@
+name: Vipin Kumar Madhaan
+title: Senior Software Engineer | Full-Stack Developer | DevOps Enthusiast
+avatar: /vipin.webp
+description: Delivering robust, scalable, and user-focused software solutions that drive business success.
+tagline: I ship clean, scalable systems—from SaaS platforms to browser extensions—with a focus on developer ergonomics and velocity.
+bio: Hi there! I'm Vipin Kumar Madhaan, a Senior Software Engineer with over 10 years of experience in creating digital solutions that make a difference. My journey in technology started with curiosity and has evolved into a passion for building exceptional web applications and developer tools.
+location: India
+topSkills:
+  - TypeScript
+  - Vue.js
+  - Node.js
+  - Docker
+  - AWS
+  - PostgreSQL
+interests:
+  - Open Source
+  - Developer Tools
+  - Performance Optimization
+  - Mentoring
+  - AI/ML Integration
+  - Cloud Architecture
+social:
+  github: https://github.com/VipinMadhaan
+  linkedin: https://www.linkedin.com/in/VipinMadhaan
+  twitter: https://x.com/VipinMadhaan
+  email: Vipin.Madhaan@gmail.com
+workApproach:
+  - Architecting solutions and managing product lifecycles - optimizing performance, scalability, and security
+  - Leading agile teams and collaborating with clients - Ensuring clarity, timeliness, and adaptability in all project phases
+  - Automating workflows and ensuring code quality
+currentFocus:
+  - Infrastructure as Code (IaC)
+  - Cloud-native tooling and observability
+  - AI-assisted development workflows
+  - Developer experience optimization
+experience: 10

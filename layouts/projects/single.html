@@ -1,0 +1,366 @@
+{{ define "main" }}
+{{- $projectsData := site.Data.projects.projects }}
+{{- $allProjects := $projectsData }}
+
+<div class="container mx-auto px-4 py-12">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Hero Section -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-900 dark:text-white">Projects</h1>
+      <p class="text-xl text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto leading-relaxed">
+        A showcase of my latest work, open source contributions, and passion
+        projects that demonstrate my commitment to creating meaningful
+        software solutions.
+      </p>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="mb-12">
+      <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <!-- Search -->
+        <div class="w-full md:w-96">
+          <div class="relative">
+            <input type="text" 
+                   id="project-search"
+                   placeholder="Search projects..." 
+                   class="input-modern w-full pl-12"
+                   onkeyup="filterProjects()">
+            <svg class="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2 items-center">
+          <button onclick="filterByCategory('All')" class="filter-btn btn-category active" data-category="All">All</button>
+          {{- $categories := slice }}
+          {{- range $allProjects }}
+            {{- if .category }}
+              {{- $categories = $categories | append .category }}
+            {{- end }}
+          {{- end }}
+          {{- $categories = uniq $categories | sort }}
+          {{- range $categories }}
+          <button onclick="filterByCategory('{{ . }}')" class="filter-btn btn-category" data-category="{{ . }}">{{ . }}</button>
+          {{- end }}
+          <button onclick="clearFilters()" class="btn-ghost text-sm" id="clear-filters" style="display: none;">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Projects -->
+    {{- $featured := where $allProjects "featured" "==" true }}
+    {{- if $featured }}
+    <section class="mb-16" id="featured-section">
+      <h2 class="text-2xl font-semibold mb-8 flex items-center gap-2 text-neutral-900 dark:text-white">
+        <svg class="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L165.93,81.17l59.46,5.15A16,16,0,0,1,234.5,114.38Z"/>
+        </svg>
+        Featured Projects
+      </h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {{- range $featured }}
+        <article class="project-card card-modern group hover:scale-105 transition-all duration-300" data-category="{{ .category | default "All" }}" data-title="{{ .title | lower }}" data-description="{{ .description | lower }}" data-tech="{{ delimit .tech "," | lower }}">
+          {{- if .image }}
+          <div class="aspect-video overflow-hidden rounded-t-lg">
+            <img src="{{ .image | absURL }}" 
+                 alt="{{ .title }}" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                 loading="lazy">
+          </div>
+          {{- end }}
+          
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                  {{ .title }}
+                </h3>
+                <span class="badge-featured mt-2">Featured</span>
+              </div>
+              {{- if .year }}
+              <span class="badge-outline">{{ .year }}</span>
+              {{- end }}
+            </div>
+
+            <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4 leading-relaxed">
+              {{ .description }}
+            </p>
+
+            <!-- Tech Stack -->
+            {{- if .tech }}
+            <div class="flex flex-wrap gap-2 mb-4">
+              {{- range first 4 .tech }}
+              <span class="badge-soft text-xs">{{ . }}</span>
+              {{- end }}
+              {{- if gt (len .tech) 4 }}
+              <span class="badge-soft text-xs">+{{ sub (len .tech) 4 }}</span>
+              {{- end }}
+            </div>
+            {{- end }}
+
+            <!-- Links -->
+            <div class="flex gap-2 flex-wrap">
+              {{- if .links.github }}
+              <a href="{{ .links.github }}" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H128A59.75,59.75,0,0,0,80,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"/>
+                </svg>
+                Code
+              </a>
+              {{- end }}
+              {{- if .links.demo }}
+              <a href="{{ .links.demo }}" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28H116a8,8,0,0,1,0-16h24a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h20a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24A28,28,0,0,1,168,148Z"/>
+                </svg>
+                Demo
+              </a>
+              {{- end }}
+              {{- if .links.case_study }}
+              <a href="{{ .links.case_study }}" class="btn-outline-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/>
+                </svg>
+                Case Study
+              </a>
+              {{- end }}
+            </div>
+          </div>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    <!-- All Projects -->
+    <section>
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-semibold text-neutral-900 dark:text-white">
+          <span id="projects-title">All Projects</span>
+          <span class="text-sm font-normal text-neutral-600 dark:text-neutral-400">
+            (<span id="projects-count">{{ len $allProjects }}</span> projects)
+          </span>
+        </h2>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="projects-grid">
+        {{- range $allProjects }}
+        <article class="project-card card-modern group hover:scale-105 transition-all duration-300" data-category="{{ .category | default "All" }}" data-title="{{ .title | lower }}" data-description="{{ .description | lower }}" data-tech="{{ delimit .tech "," | lower }}">
+          {{- if .image }}
+          <div class="aspect-video overflow-hidden rounded-t-lg">
+            <img src="{{ .image | absURL }}" 
+                 alt="{{ .title }}" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                 loading="lazy">
+          </div>
+          {{- end }}
+          
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex-1">
+                <h3 class="font-semibold text-neutral-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
+                  {{ .title }}
+                </h3>
+                <div class="flex gap-2 mt-2 flex-wrap">
+                  {{- if .featured }}
+                  <span class="badge-featured">Featured</span>
+                  {{- end }}
+                  {{- if .category }}
+                  <span class="badge-outline">{{ .category }}</span>
+                  {{- end }}
+                </div>
+              </div>
+              {{- if .year }}
+              <span class="badge-outline">{{ .year }}</span>
+              {{- end }}
+            </div>
+
+            <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4 leading-relaxed">
+              {{ .description }}
+            </p>
+
+            <!-- Tech Stack -->
+            {{- if .tech }}
+            <div class="flex flex-wrap gap-2 mb-4">
+              {{- range first 3 .tech }}
+              <span class="badge-soft text-xs">{{ . }}</span>
+              {{- end }}
+              {{- if gt (len .tech) 3 }}
+              <span class="badge-soft text-xs">+{{ sub (len .tech) 3 }}</span>
+              {{- end }}
+            </div>
+            {{- end }}
+
+            <!-- Links -->
+            <div class="flex gap-2 flex-wrap">
+              {{- if .links.github }}
+              <a href="{{ .links.github }}" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H128A59.75,59.75,0,0,0,80,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"/>
+                </svg>
+                Code
+              </a>
+              {{- end }}
+              {{- if .links.demo }}
+              <a href="{{ .links.demo }}" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                  <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28H116a8,8,0,0,1,0-16h24a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h20a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24A28,28,0,0,1,168,148Z"/>
+                </svg>
+                Demo
+              </a>
+              {{- end }}
+            </div>
+          </div>
+        </article>
+        {{- end }}
+      </div>
+
+      <!-- No Projects Found -->
+      <div class="text-center py-16 hidden" id="no-projects">
+        <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
+          <svg class="w-12 h-12 text-neutral-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16A29.53,29.53,0,0,0,137,26.91a33.65,33.65,0,0,0-9,23.66,30.81,30.81,0,0,0,.25,4H128a30.81,30.81,0,0,0,.25-4,33.65,33.65,0,0,0-9-23.66A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,74.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM88,48a16,16,0,0,1,32,0,16,16,0,0,1-32,0Zm48,0a16,16,0,0,1,32,0,16,16,0,0,1-32,0ZM40,88H88v16a8,8,0,0,0,16,0V88h32v16a8,8,0,0,0,16,0V88h64V200H40Z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-neutral-900 dark:text-white">No projects found</h3>
+        <p class="text-neutral-600 dark:text-neutral-400 mb-6">
+          Try adjusting your search terms or filters.
+        </p>
+        <button onclick="clearFilters()" class="btn-secondary">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="mt-20 text-center">
+      <div class="card-modern p-8 bg-gradient-to-r from-primary-500/10 to-purple-600/10">
+        <h2 class="text-2xl font-semibold mb-4 text-neutral-900 dark:text-white">
+          Interested in Collaborating?
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-300 mb-6 max-w-2xl mx-auto leading-relaxed">
+          I'm always open to discussing new projects, creative ideas, or
+          opportunities to be part of your visions.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="mailto:{{ site.Data.profile.email | default "contact@example.com" }}" class="btn-primary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+            </svg>
+            Get in Touch
+          </a>
+          <a href="https://github.com/VipinMadhaan" target="_blank" rel="noopener noreferrer" class="btn-secondary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H128A59.75,59.75,0,0,0,80,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"/>
+            </svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+let currentCategory = 'All';
+let currentSearch = '';
+
+function filterProjects() {
+  const searchInput = document.getElementById('project-search');
+  currentSearch = searchInput.value.toLowerCase();
+  applyFilters();
+}
+
+function filterByCategory(category) {
+  // Update active state
+  document.querySelectorAll('.btn-category').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.category === category) {
+      btn.classList.add('active');
+    }
+  });
+  
+  currentCategory = category;
+  applyFilters();
+}
+
+function applyFilters() {
+  const projects = document.querySelectorAll('.project-card');
+  const featuredSection = document.getElementById('featured-section');
+  const noProjectsMessage = document.getElementById('no-projects');
+  const clearFiltersBtn = document.getElementById('clear-filters');
+  const projectsTitle = document.getElementById('projects-title');
+  const projectsCount = document.getElementById('projects-count');
+  
+  let visibleCount = 0;
+  
+  // Show/hide clear filters button
+  if (currentCategory !== 'All' || currentSearch) {
+    clearFiltersBtn.style.display = 'inline-flex';
+    projectsTitle.textContent = 'Filtered Projects';
+  } else {
+    clearFiltersBtn.style.display = 'none';
+    projectsTitle.textContent = 'All Projects';
+  }
+  
+  // Hide featured section if filtering
+  if (currentCategory !== 'All' || currentSearch) {
+    if (featuredSection) featuredSection.style.display = 'none';
+  } else {
+    if (featuredSection) featuredSection.style.display = 'block';
+  }
+  
+  projects.forEach(project => {
+    const category = project.dataset.category || 'All';
+    const title = project.dataset.title || '';
+    const description = project.dataset.description || '';
+    const tech = project.dataset.tech || '';
+    
+    const matchesCategory = currentCategory === 'All' || category === currentCategory;
+    const matchesSearch = !currentSearch || 
+      title.includes(currentSearch) || 
+      description.includes(currentSearch) || 
+      tech.includes(currentSearch);
+    
+    if (matchesCategory && matchesSearch) {
+      project.style.display = 'block';
+      visibleCount++;
+    } else {
+      project.style.display = 'none';
+    }
+  });
+  
+  // Update projects count
+  projectsCount.textContent = visibleCount;
+  
+  // Show/hide no projects message
+  if (visibleCount === 0) {
+    noProjectsMessage.classList.remove('hidden');
+    document.getElementById('projects-grid').style.display = 'none';
+  } else {
+    noProjectsMessage.classList.add('hidden');
+    document.getElementById('projects-grid').style.display = 'grid';
+  }
+}
+
+function clearFilters() {
+  const searchInput = document.getElementById('project-search');
+  searchInput.value = '';
+  currentSearch = '';
+  filterByCategory('All');
+}
+
+// Initialize filters on page load
+document.addEventListener('DOMContentLoaded', function() {
+  applyFilters();
+});
+</script>
+
+{{ end }}

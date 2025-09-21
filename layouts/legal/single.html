@@ -1,0 +1,340 @@
+{{ define "main" }}
+{{- $profile := .Site.Data.profile }}
+
+<div class="max-w-4xl mx-auto py-16 px-4 md:px-8 space-y-8">
+  <!-- Header -->
+  <div class="text-center space-y-4">
+    <h1 class="text-4xl lg:text-5xl font-bold text-neutral-900 dark:text-white">{{ .Title }}</h1>
+    <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+      {{ .Params.description }}
+    </p>
+    <p class="text-sm text-neutral-500 dark:text-neutral-400">Last updated: {{ .Date.Format "January 2, 2006" }}</p>
+  </div>
+
+  <!-- Privacy Policy Content -->
+  <div class="space-y-8">
+    <!-- Introduction -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,40H48A16,16,0,0,0,32,56V200a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM48,56H208V88H48ZM208,200H48V104H208v96ZM64,136a8,8,0,0,1,8-8h48a8,8,0,0,1,0,16H72A8,8,0,0,1,64,136Zm0,32a8,8,0,0,1,8-8h72a8,8,0,0,1,0,16H72A8,8,0,0,1,64,168Z"/>
+          </svg>
+          Introduction
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Welcome to ivipin.com ("I," "my," or "me"). This privacy policy explains how Vipin Kumar Madhaan collects, uses, and protects your personal information when you visit my website or use my services. I am committed to protecting your privacy and ensuring transparency about my data practices.
+        </p>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          By using my website, you consent to the collection and use of information in accordance with this policy. If you do not agree with this policy, please do not use my website.
+        </p>
+      </div>
+    </div>
+
+    <!-- Information I Collect -->
+    <div class="card-modern p-6">
+      <div class="space-y-6">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16A29.53,29.53,0,0,0,137,26.91a33.65,33.65,0,0,0-9,23.66,30.81,30.81,0,0,0,.25,4H128a30.81,30.81,0,0,0,.25-4,33.65,33.65,0,0,0-9-23.66A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,74.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM88,48a16,16,0,0,1,32,0,16,16,0,0,1-32,0Zm48,0a16,16,0,0,1,32,0,16,16,0,0,1-32,0ZM40,88H88v16a8,8,0,0,0,16,0V88h32v16a8,8,0,0,0,16,0V88h64V200H40Z"/>
+          </svg>
+          Information I Collect
+        </h2>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">Information You Provide Directly</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Contact Information:</strong> Name, email address, and message content when you use my contact form
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Project Inquiries:</strong> Business information, project requirements, and budget details you share
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Newsletter Subscription:</strong> Email address if you subscribe to my newsletter or updates
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-neutral-900 dark:text-white">Information Collected Automatically</h3>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Usage Data:</strong> Pages visited, time spent on site, click patterns, and navigation paths
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Device Information:</strong> Browser type, operating system, device type, and screen resolution
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-green-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Location Data:</strong> General geographic location based on IP address
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- How I Use Your Information -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.6,107.6,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3.12-3.12L186-119.64a8,8,0,0,0-3.93-6,107.29,107.29,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3.12,3.12L40.48,70a8,8,0,0,0-6,3.93,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.6,107.6,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3.12,3.12L70,215.52a8,8,0,0,0,3.93,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3.12-3.12L215.52,186a8,8,0,0,0,6-3.93,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06ZM128,192a64,64,0,1,1,64-64A64.07,64.07,0,0,1,128,192Z"/>
+          </svg>
+          How I Use Your Information
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">I use the collected information for the following purposes:</p>
+        <ul class="space-y-2">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              <strong>Communication:</strong> Respond to your inquiries, provide project quotes, and maintain professional correspondence
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              <strong>Website Improvement:</strong> Analyze usage patterns to enhance user experience and optimize content
+            </span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-1 flex-shrink-0 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+            </svg>
+            <span class="text-neutral-600 dark:text-neutral-400">
+              <strong>Service Delivery:</strong> Manage projects, deliver contracted services, and provide technical support
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Data Security -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,40H48A16,16,0,0,0,32,56V200a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM48,56H208V88H48ZM208,200H48V104H208v96Z"/>
+          </svg>
+          Data Security
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          I implement appropriate security measures to protect your personal information:
+        </p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="text-center p-4 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-8 h-8 mx-auto mb-2 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M208,40H48A16,16,0,0,0,32,56V200a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM48,56H208V88H48ZM208,200H48V104H208v96Z"/>
+            </svg>
+            <h3 class="font-semibold text-neutral-900 dark:text-white mb-1">Encryption</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400">HTTPS encryption for all data transmission</p>
+          </div>
+          <div class="text-center p-4 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-8 h-8 mx-auto mb-2 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16A29.53,29.53,0,0,0,137,26.91a33.65,33.65,0,0,0-9,23.66,30.81,30.81,0,0,0,.25,4H128a30.81,30.81,0,0,0,.25-4,33.65,33.65,0,0,0-9-23.66A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,74.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM88,48a16,16,0,0,1,32,0,16,16,0,0,1-32,0Zm48,0a16,16,0,0,1,32,0,16,16,0,0,1-32,0ZM40,88H88v16a8,8,0,0,0,16,0V88h32v16a8,8,0,0,0,16,0V88h64V200H40Z"/>
+            </svg>
+            <h3 class="font-semibold text-neutral-900 dark:text-white mb-1">Secure Storage</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400">Data stored on secure, encrypted servers</p>
+          </div>
+          <div class="text-center p-4 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-8 h-8 mx-auto mb-2 text-primary-500" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+            </svg>
+            <h3 class="font-semibold text-neutral-900 dark:text-white mb-1">Access Control</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400">Limited access on need-to-know basis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Your Rights -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M104,32H56A24,24,0,0,0,32,56v48a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V56A24,24,0,0,0,104,32ZM112,104a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm88-72H152a24,24,0,0,0-24,24v48a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V56A24,24,0,0,0,200,32ZM208,104a8,8,0,0,1-8,8H152a8,8,0,0,1-8-8V56a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8ZM104,128H56a24,24,0,0,0-24,24v48a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V152A24,24,0,0,0,104,128Zm8,72a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Zm96-72H152a24,24,0,0,0-24,24v48a24,24,0,0,0,24,24h48a24,24,0,0,0,24-24V152A24,24,0,0,0,200,128Zm8,72a8,8,0,0,1-8,8H152a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8Z"/>
+          </svg>
+          Your Rights and Choices
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          You have the following rights regarding your personal information:
+        </p>
+        <div class="grid gap-4 md:grid-cols-2">
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C223.84,141.46,192.43,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Access:</strong> Request a copy of personal data I hold about you
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Rectification:</strong> Request correction of inaccurate information
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Erasure:</strong> Request deletion of your personal data
+              </span>
+            </li>
+          </ul>
+          <ul class="space-y-2">
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M224,152a8,8,0,0,1-8,8H192v16a8,8,0,0,1-16,0V160H152a8,8,0,0,1,0-16h24V128a8,8,0,0,1,16,0v16h24A8,8,0,0,1,224,152ZM48,168H168a8,8,0,0,0,0-16H48a8,8,0,0,0,0,16Zm0-32H128a8,8,0,0,0,0-16H48a8,8,0,0,0,0,16Zm0-32H168a8,8,0,0,0,0-16H48a8,8,0,0,0,0,16ZM224,56V88a8,8,0,0,1-16,0V56H176a8,8,0,0,1,0-16h32A16,16,0,0,1,224,56ZM80,40H48A16,16,0,0,0,32,56V88a8,8,0,0,0,16,0V56H80a8,8,0,0,0,0-16ZM208,200H176a8,8,0,0,0,0,16h32a16,16,0,0,0,16-16V168a8,8,0,0,0-16,0Zm-160,0a8,8,0,0,1-16,0V168a8,8,0,0,1,16,0v32H80a8,8,0,0,1,0,16Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Portability:</strong> Request data in a machine-readable format
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm40-68a28,28,0,0,1-28,28H116a8,8,0,0,1,0-16h24a12,12,0,0,0,0-24H116a28,28,0,0,1,0-56h20a8,8,0,0,1,0,16H116a12,12,0,0,0,0,24h24A28,28,0,0,1,168,148Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Objection:</strong> Object to processing of your personal data
+              </span>
+            </li>
+            <li class="flex items-start gap-2">
+              <svg class="w-4 h-4 mt-1 flex-shrink-0 text-blue-500" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+              </svg>
+              <span class="text-neutral-600 dark:text-neutral-400">
+                <strong>Withdraw Consent:</strong> Withdraw consent for marketing communications
+              </span>
+            </li>
+          </ul>
+        </div>
+        
+        <div class="bg-primary-50 dark:bg-primary-950/30 border border-primary-200 dark:border-primary-800 rounded-lg p-4 mt-6">
+          <div class="flex items-center gap-3">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400 flex-shrink-0" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+            </svg>
+            <div>
+              <h4 class="font-semibold text-primary-800 dark:text-primary-200">Exercise Your Rights</h4>
+              <p class="text-sm text-primary-700 dark:text-primary-300">To exercise any of these rights, please contact me at {{ $profile.email | default "contact@example.com" }}. I will respond within 30 days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="card-modern p-6">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-semibold flex items-center gap-3 text-neutral-900 dark:text-white">
+          <svg class="w-6 h-6 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+          </svg>
+          Contact Me
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          If you have any questions about this privacy policy or my data practices, please contact me:
+        </p>
+        <div class="grid gap-4 md:grid-cols-3">
+          <div class="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+            </svg>
+            <div>
+              <p class="font-semibold text-neutral-900 dark:text-white">Email</p>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ $profile.email | default "contact@example.com" }}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M128,16a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z"/>
+            </svg>
+            <div>
+              <p class="font-semibold text-neutral-900 dark:text-white">Website</p>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400">ivipin.com</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 p-3 bg-neutral-50 dark:bg-neutral-800 rounded-lg">
+            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/>
+            </svg>
+            <div>
+              <p class="font-semibold text-neutral-900 dark:text-white">Response Time</p>
+              <p class="text-sm text-neutral-600 dark:text-neutral-400">Within 30 days</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="card-modern p-8 text-center bg-gradient-to-r from-primary-50/50 to-purple-50/50 dark:from-primary-950/20 dark:to-purple-950/20">
+      <div class="space-y-6">
+        <div class="space-y-3">
+          <svg class="w-12 h-12 mx-auto text-primary-600 dark:text-primary-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M208,40H48A16,16,0,0,0,32,56V200a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V56A16,16,0,0,0,208,40ZM48,56H208V88H48ZM208,200H48V104H208v96Z"/>
+          </svg>
+          <h3 class="text-xl font-semibold text-neutral-900 dark:text-white">Questions About Your Privacy?</h3>
+          <p class="text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
+            I'm committed to protecting your privacy and being transparent about my data practices. Don't hesitate to reach out if you have any concerns.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/contact" class="btn-primary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/>
+            </svg>
+            Contact Me
+          </a>
+          <a href="/" class="btn-secondary inline-flex items-center gap-3">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M224,115.55V208a16,16,0,0,1-16,16H168a16,16,0,0,1-16-16V168a8,8,0,0,0-8-8H112a8,8,0,0,0-8,8v40a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V115.55a16,16,0,0,1,5.17-11.78l80-75.48.11-.11a16,16,0,0,1,21.53,0,1.14,1.14,0,0,0,.11.11l80,75.48A16,16,0,0,1,224,115.55Z"/>
+            </svg>
+            Back to Home
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ end }}

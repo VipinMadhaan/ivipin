@@ -1,151 +1,26 @@
 {{ define "content" }}
-<div class="space-y-16">
+<div class="space-y-0">
   
   <!-- Hero Section -->
-  <section class="py-16 md:py-24">
-    <div class="text-center space-y-8">
-      <div class="animate-fade-in">
-        <h1 class="mb-6">
-          {{ with .Site.Params.brand }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}
-        </h1>
-        <p class="text-xl md:text-2xl text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-          {{ with .Site.Params.description }}{{ . }}{{ else }}Welcome to my digital space where I share insights about web development, technology, and creative solutions.{{ end }}
-        </p>
-      </div>
-      
-      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-in-left">
-        {{- with .Site.Params.social.email }}
-        <a href="mailto:{{ . }}" class="btn-primary px-8 py-3 text-lg">
-          Get in Touch
-        </a>
-        {{- end }}
-        <a href="/blog/" class="btn-ghost px-8 py-3 text-lg">
-          Read My Blog
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Featured Content -->
-  {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
-  {{- $featured := where $pages "Params.featured" "==" true }}
-  {{- if $featured }}
-  <section class="py-16">
-    <div class="text-center mb-12">
-      <h2 class="mb-4">Featured Posts</h2>
-      <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-        Discover my latest insights and thoughts on web development and technology.
-      </p>
-    </div>
-    
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-      {{- range first 6 $featured }}
-      <article class="glass-card group">
-        {{- if .Params.image }}
-        <div class="mb-4 overflow-hidden rounded-lg">
-          <img src="{{ .Params.image | absURL }}" 
-               alt="{{ .Title }}" 
-               class="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105">
-        </div>
-        {{- end }}
-        
-        <div class="space-y-3">
-          <div class="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
-            <time datetime="{{ .Date.Format "2006-01-02" }}">
-              {{ .Date.Format "Jan 2, 2006" }}
-            </time>
-            {{- if .Params.tags }}
-            <span>•</span>
-            <span>{{ delimit (first 2 .Params.tags) ", " }}</span>
-            {{- end }}
-          </div>
-          
-          <h3>
-            <a href="{{ .Permalink }}" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-              {{ .Title }}
-            </a>
-          </h3>
-          
-          <p class="text-neutral-600 dark:text-neutral-400">
-            {{ .Summary | truncate 120 }}
-          </p>
-          
-          <a href="{{ .Permalink }}" 
-             class="inline-flex items-center gap-2 text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 font-medium">
-            Read More
-            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="currentColor" viewBox="0 0 256 256">
-              <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
-            </svg>
-          </a>
-        </div>
-      </article>
-      {{- end }}
-    </div>
-  </section>
-  {{- end }}
-
-  <!-- Recent Posts -->
-  <section class="py-16">
-    <div class="text-center mb-12">
-      <h2 class="mb-4">Recent Posts</h2>
-      <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto">
-        Stay updated with my latest writings and discoveries in the world of technology.
-      </p>
-    </div>
-    
-    <div class="grid gap-6 md:grid-cols-2">
-      {{- range first 4 (where $pages ".Params.featured" "!=" true) }}
-      <article class="glass-card group">
-        <div class="flex gap-4">
-          {{- if .Params.image }}
-          <div class="flex-shrink-0">
-            <img src="{{ .Params.image | absURL }}" 
-                 alt="{{ .Title }}" 
-                 class="w-20 h-20 object-cover rounded-lg">
-          </div>
-          {{- end }}
-          
-          <div class="flex-grow space-y-2">
-            <div class="text-sm text-neutral-500 dark:text-neutral-400">
-              <time datetime="{{ .Date.Format "2006-01-02" }}">
-                {{ .Date.Format "Jan 2, 2006" }}
-              </time>
-            </div>
-            
-            <h3 class="text-lg font-semibold">
-              <a href="{{ .Permalink }}" class="hover:text-primary-600 dark:hover:text-primary-400 transition-colors">
-                {{ .Title }}
-              </a>
-            </h3>
-            
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 line-clamp-2">
-              {{ .Summary | truncate 100 }}
-            </p>
-          </div>
-        </div>
-      </article>
-      {{- end }}
-    </div>
-    
-    <div class="text-center mt-12">
-      <a href="/blog/" class="btn-ghost px-8 py-3 text-lg">
-        View All Posts
-      </a>
-    </div>
-  </section>
+  {{ partial "hero-section.html" . }}
 
   <!-- About Preview -->
-  <section class="py-16">
-    <div class="glass-card max-w-4xl mx-auto text-center">
-      <h2 class="mb-6">About Me</h2>
-      <p class="text-lg text-neutral-600 dark:text-neutral-400 mb-8 leading-relaxed">
-        {{ with .Site.Params.description }}{{ . }}{{ else }}I'm a passionate developer who loves creating digital experiences that make a difference. When I'm not coding, you'll find me exploring new technologies and sharing what I learn.{{ end }}
-      </p>
-      <a href="/about/" class="btn-primary px-8 py-3">
-        Learn More About Me
-      </a>
-    </div>
-  </section>
+  {{ partial "about-preview.html" . }}
+
+  <!-- Featured Projects -->
+  {{ partial "featured-projects.html" . }}
+
+  <!-- Tech Stack -->
+  {{ partial "tech-stack.html" . }}
+
+  <!-- Featured Blog Posts -->
+  {{ partial "featured-blog-posts.html" . }}
+
+  <!-- Testimonials -->
+  {{ partial "testimonials.html" . }}
+
+  <!-- Call to Action -->
+  {{ partial "call-to-action.html" . }}
 
 </div>
 {{ end }}

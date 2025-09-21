@@ -1,0 +1,340 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+{{- $posts := $posts.ByDate.Reverse }}
+
+<div class="container mx-auto px-4 py-12">
+  <div class="max-w-6xl mx-auto">
+    
+    <!-- Hero Section -->
+    <div class="text-center mb-16">
+      <h1 class="text-4xl lg:text-5xl font-bold mb-6 text-neutral-900 dark:text-white">Blog</h1>
+      <p class="text-xl text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto leading-relaxed">
+        Thoughts, tutorials, and insights on web development, technology, and
+        the ever-evolving world of software engineering.
+      </p>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="mb-12">
+      <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+        <!-- Search -->
+        <div class="w-full md:w-96">
+          <div class="relative">
+            <input type="text" 
+                   id="blog-search"
+                   placeholder="Search posts..." 
+                   class="input-modern w-full pl-12"
+                   onkeyup="filterPosts()">
+            <svg class="w-5 h-5 absolute left-4 top-1/2 transform -translate-y-1/2 text-neutral-400" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Category Filter -->
+        <div class="flex flex-wrap gap-2 items-center">
+          <button onclick="filterByCategory('All')" class="filter-btn btn-category active" data-category="All">All</button>
+          {{- $categories := slice }}
+          {{- range $posts }}
+            {{- if .Params.category }}
+              {{- $categories = $categories | append .Params.category }}
+            {{- end }}
+          {{- end }}
+          {{- $categories = uniq $categories | sort }}
+          {{- range $categories }}
+          <button onclick="filterByCategory('{{ . }}')" class="filter-btn btn-category" data-category="{{ . }}">{{ . }}</button>
+          {{- end }}
+          <button onclick="clearFilters()" class="btn-ghost text-sm" id="clear-filters" style="display: none;">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/>
+            </svg>
+            Clear
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Featured Posts -->
+    {{- $featured := where $posts ".Params.featured" "==" true }}
+    {{- if $featured }}
+    <section class="mb-16" id="featured-section">
+      <h2 class="text-2xl font-semibold mb-8 flex items-center gap-2 text-neutral-900 dark:text-white">
+        <svg class="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 256 256">
+          <path d="M234.5,114.38l-45.1,39.36,13.51,58.6a16,16,0,0,1-23.84,17.34l-51.11-31-51,31a16,16,0,0,1-23.84-17.34L66.61,153.8,21.5,114.38a16,16,0,0,1,9.11-28.06l59.46-5.15,23.21-55.36a15.95,15.95,0,0,1,29.44,0h0L165.93,81.17l59.46,5.15A16,16,0,0,1,234.5,114.38Z"/>
+        </svg>
+        Featured Posts
+      </h2>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {{- range $featured }}
+        <article class="blog-card card-modern group hover:scale-105 transition-all duration-300" data-category="{{ .Params.category | default "All" }}" data-title="{{ .Title | lower }}" data-description="{{ .Params.description | default .Summary | lower }}" data-tags="{{ delimit .Params.tags "," | lower }}">
+          {{- if .Params.image }}
+          <div class="aspect-video overflow-hidden rounded-t-lg">
+            <img src="{{ .Params.image | absURL }}" 
+                 alt="{{ .Title }}" 
+                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                 loading="lazy">
+          </div>
+          {{- end }}
+          
+          <div class="p-6">
+            <div class="flex items-start justify-between mb-3">
+              <div class="flex-1">
+                <h3 class="text-lg font-semibold text-neutral-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
+                  {{ .Title }}
+                </h3>
+                <span class="badge-featured mt-2">Featured</span>
+              </div>
+              {{- if .Params.category }}
+              <span class="badge-outline">{{ .Params.category }}</span>
+              {{- end }}
+            </div>
+
+            <p class="text-neutral-600 dark:text-neutral-400 text-sm mb-4 leading-relaxed line-clamp-3">
+              {{ .Params.description | default .Summary }}
+            </p>
+
+            <!-- Meta Info -->
+            <div class="flex items-center justify-between text-sm text-neutral-500 dark:text-neutral-400 mb-4">
+              <time>{{ .Date.Format "January 2, 2006" }}</time>
+              {{- if .ReadingTime }}
+              <span>{{ .ReadingTime }} min read</span>
+              {{- end }}
+            </div>
+
+            <!-- Tags -->
+            {{- if .Params.tags }}
+            <div class="flex flex-wrap gap-2 mb-4">
+              {{- range first 3 .Params.tags }}
+              <span class="badge-soft text-xs">{{ . }}</span>
+              {{- end }}
+              {{- if gt (len .Params.tags) 3 }}
+              <span class="badge-soft text-xs">+{{ sub (len .Params.tags) 3 }}</span>
+              {{- end }}
+            </div>
+            {{- end }}
+
+            <!-- Read More Link -->
+            <a href="{{ .Permalink }}" class="btn-outline-sm">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/>
+              </svg>
+              Read More
+            </a>
+          </div>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+
+    <!-- All Posts -->
+    <section>
+      <div class="flex items-center justify-between mb-8">
+        <h2 class="text-2xl font-semibold text-neutral-900 dark:text-white">
+          <span id="posts-title">Recent Posts</span>
+          <span class="text-sm font-normal text-neutral-600 dark:text-neutral-400">
+            (<span id="posts-count">{{ len $posts }}</span> posts)
+          </span>
+        </h2>
+      </div>
+
+      <!-- Posts List -->
+      <div class="space-y-6" id="posts-list">
+        {{- range $posts }}
+        <article class="blog-card group" data-category="{{ .Params.category | default "All" }}" data-title="{{ .Title | lower }}" data-description="{{ .Params.description | default .Summary | lower }}" data-tags="{{ delimit .Params.tags "," | lower }}">
+          <a href="{{ .Permalink }}" class="block">
+            <div class="flex gap-4 p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-primary-500/50 transition-all duration-200 hover:shadow-lg">
+              {{- if .Params.image }}
+              <img src="{{ .Params.image | absURL }}" 
+                   alt="{{ .Title }}" 
+                   class="w-20 h-20 object-cover rounded-lg flex-shrink-0"
+                   loading="lazy">
+              {{- end }}
+              
+              <div class="flex-1 min-w-0">
+                <div class="flex items-start justify-between gap-4">
+                  <div class="flex-1">
+                    <h3 class="font-semibold text-neutral-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors line-clamp-2">
+                      {{ .Title }}
+                    </h3>
+                    <p class="text-neutral-600 dark:text-neutral-400 text-sm mt-1 line-clamp-2">
+                      {{ .Params.description | default .Summary }}
+                    </p>
+                    <div class="flex items-center gap-4 mt-3 text-xs text-neutral-500 dark:text-neutral-400">
+                      <time>{{ .Date.Format "January 2, 2006" }}</time>
+                      {{- if .ReadingTime }}
+                      <span>{{ .ReadingTime }} min read</span>
+                      {{- end }}
+                      {{- if .Params.category }}
+                      <span class="badge-soft">{{ .Params.category }}</span>
+                      {{- end }}
+                    </div>
+                  </div>
+                  {{- if .Params.featured }}
+                  <span class="badge-featured flex-shrink-0">Featured</span>
+                  {{- end }}
+                </div>
+                
+                {{- if .Params.tags }}
+                <div class="flex flex-wrap gap-1 mt-2">
+                  {{- range first 3 .Params.tags }}
+                  <span class="badge-outline text-xs">{{ . }}</span>
+                  {{- end }}
+                  {{- if gt (len .Params.tags) 3 }}
+                  <span class="badge-outline text-xs">+{{ sub (len .Params.tags) 3 }}</span>
+                  {{- end }}
+                </div>
+                {{- end }}
+              </div>
+            </div>
+          </a>
+        </article>
+        {{- end }}
+      </div>
+
+      <!-- No Posts Found -->
+      <div class="text-center py-16 hidden" id="no-posts">
+        <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">
+          <svg class="w-12 h-12 text-neutral-400" fill="currentColor" viewBox="0 0 256 256">
+            <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/>
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold mb-2 text-neutral-900 dark:text-white">No posts found</h3>
+        <p class="text-neutral-600 dark:text-neutral-400 mb-6">
+          Try adjusting your search terms or filters.
+        </p>
+        <button onclick="clearFilters()" class="btn-secondary">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup (Optional) -->
+    <section class="mt-20 text-center">
+      <div class="card-modern p-8 bg-gradient-to-r from-primary-500/10 to-purple-600/10">
+        <h2 class="text-2xl font-semibold mb-4 text-neutral-900 dark:text-white">
+          Stay Updated
+        </h2>
+        <p class="text-neutral-600 dark:text-neutral-300 mb-6 max-w-2xl mx-auto leading-relaxed">
+          Get notified when I publish new posts about web development,
+          technology insights, and developer tools.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+          <input type="email" placeholder="Enter your email" class="input-modern flex-1">
+          <button class="btn-primary">Subscribe</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+let currentCategory = 'All';
+let currentSearch = '';
+
+function filterPosts() {
+  const searchInput = document.getElementById('blog-search');
+  currentSearch = searchInput.value.toLowerCase();
+  applyFilters();
+}
+
+function filterByCategory(category) {
+  // Update active state
+  document.querySelectorAll('.btn-category').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.category === category) {
+      btn.classList.add('active');
+    }
+  });
+  
+  currentCategory = category;
+  applyFilters();
+}
+
+function applyFilters() {
+  const posts = document.querySelectorAll('.blog-card');
+  const featuredSection = document.getElementById('featured-section');
+  const noPostsMessage = document.getElementById('no-posts');
+  const clearFiltersBtn = document.getElementById('clear-filters');
+  const postsTitle = document.getElementById('posts-title');
+  const postsCount = document.getElementById('posts-count');
+  
+  let visibleCount = 0;
+  
+  // Show/hide clear filters button
+  if (currentCategory !== 'All' || currentSearch) {
+    clearFiltersBtn.style.display = 'inline-flex';
+    postsTitle.textContent = 'Filtered Posts';
+  } else {
+    clearFiltersBtn.style.display = 'none';
+    postsTitle.textContent = 'Recent Posts';
+  }
+  
+  // Hide featured section if filtering
+  if (currentCategory !== 'All' || currentSearch) {
+    if (featuredSection) featuredSection.style.display = 'none';
+  } else {
+    if (featuredSection) featuredSection.style.display = 'block';
+  }
+  
+  posts.forEach(post => {
+    const category = post.dataset.category || 'All';
+    const title = post.dataset.title || '';
+    const description = post.dataset.description || '';
+    const tags = post.dataset.tags || '';
+    
+    const matchesCategory = currentCategory === 'All' || category === currentCategory;
+    const matchesSearch = !currentSearch || 
+      title.includes(currentSearch) || 
+      description.includes(currentSearch) || 
+      tags.includes(currentSearch);
+    
+    if (matchesCategory && matchesSearch) {
+      post.style.display = 'block';
+      visibleCount++;
+    } else {
+      post.style.display = 'none';
+    }
+  });
+  
+  // Update posts count
+  postsCount.textContent = visibleCount;
+  
+  // Show/hide no posts message
+  if (visibleCount === 0) {
+    noPostsMessage.classList.remove('hidden');
+    document.getElementById('posts-list').style.display = 'none';
+  } else {
+    noPostsMessage.classList.add('hidden');
+    document.getElementById('posts-list').style.display = 'block';
+  }
+}
+
+function clearFilters() {
+  const searchInput = document.getElementById('blog-search');
+  searchInput.value = '';
+  currentSearch = '';
+  filterByCategory('All');
+}
+
+// Initialize filters on page load
+document.addEventListener('DOMContentLoaded', function() {
+  applyFilters();
+});
+</script>
+
+<style>
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+</style>
+
+{{ end }}

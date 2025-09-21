@@ -1,10 +1,16 @@
-# main:
-#   - name: Home
-#     identifier: home
-#     weight: 1
-#     url: /
-#     params:
-#       icon : '<i class="fas fa-home"></i>'
+main:
+  - name: About
+    identifier: about
+    weight: 1
+    url: /about/
+  - name: Blog
+    identifier: blog
+    weight: 2
+    url: /blog/
+  - name: Projects
+    identifier: projects
+    weight: 3
+    url: /projects/
   
 footer:
   - name: Home
@@ -28,12 +34,18 @@ footer:
   - name: Privacy Policy
     identifier: privacy-policy
     weight: 4
-    url: /privacy-policy
+    url: /privacy/
     params:
-      icon : '<i class="fas fa-info-circle"></i>'
+      icon : '<i class="fas fa-shield-alt"></i>'
+  - name: Terms of Service
+    identifier: terms
+    weight: 5
+    url: /terms/
+    params:
+      icon : '<i class="fas fa-file-contract"></i>'
   - name: Sitemap
     identifier: sitemap
-    weight: 5
+    weight: 6
     url: /sitemap.xml
     params:
       icon : '<i class="fas fa-list"></i>'

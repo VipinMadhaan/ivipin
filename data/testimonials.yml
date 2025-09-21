@@ -1,0 +1,55 @@
+- name: "Guilherme R."
+  position: "Startup Founder"
+  company: "Tech Startup"
+  content: "Vipin delivered our MVP 2 weeks ahead of schedule and 20% under budget. His expertise in Vue.js helped us achieve 40% faster load times than our previous solution. Highly recommended!"
+  rating: 5
+  project: "SaaS Platform MVP"
+  featured: true
+
+- name: "Mark B."
+  position: "Product Manager" 
+  company: "E-commerce Agency"
+  content: "Perfect 5/5 across all metrics! Vipin transformed our legacy system into a modern, scalable solution. Revenue increased by 35% within 3 months of launch. Outstanding work!"
+  rating: 5
+  project: "E-commerce Platform Modernization"
+  featured: true
+
+- name: "Chris M."
+  position: "CTO"
+  company: "FinTech Startup" 
+  content: "Vipin exceeded expectations! Delivered a complex financial dashboard on time and budget. The solution handles 10,000+ concurrent users with 99.9% uptime. Already planning our next project together!"
+  rating: 5
+  project: "Real-time Financial Dashboard"
+  featured: true
+
+- name: "Yossi G."
+  position: "Business Owner"
+  company: "Digital Marketing Agency"
+  content: "Working with Vipin was a game-changer for our business. He rebuilt our entire web platform from scratch, improving our client conversion rate by 50%. Professional, reliable, and delivers results."
+  rating: 5
+  project: "Agency Platform Rebuild"
+  featured: false
+
+- name: "Chris H."
+  position: "Lead Developer"
+  company: "SaaS Company"
+  content: "Vipin's attention to detail is exceptional. He optimized our application performance by 60% and introduced modern development practices that our team still uses today. Highly skilled professional!"
+  rating: 5
+  project: "Performance Optimization"
+  featured: false
+
+- name: "Courtenay D."
+  position: "Operations Manager"
+  company: "Healthcare Tech"
+  content: "Outstanding communication and technical expertise. Vipin delivered a HIPAA-compliant patient portal that exceeded our requirements. The project was completed ahead of schedule with zero security issues."
+  rating: 5
+  project: "Healthcare Portal"
+  featured: false
+
+- name: "Wahidal A."
+  position: "Product Designer"
+  company: "Design Studio"
+  content: "Vipin brings designs to life perfectly! He implemented our complex UI designs with pixel-perfect precision and smooth animations. The collaboration was seamless from start to finish."
+  rating: 5
+  project: "Design Implementation"
+  featured: false
