@@ -1,26 +1,25 @@
 {{ define "content" }}
-<div class="space-y-0">
-  
+<div>
   <!-- Hero Section -->
   {{ partial "hero-section.html" . }}
 
-  <!-- About Preview -->
-  {{ partial "about-preview.html" . }}
+  <div class="space-y-16">
+    <!-- About Preview -->
+    {{ partial "about-preview.html" . }}
 
-  <!-- Featured Projects -->
-  {{ partial "featured-projects.html" . }}
+    <!-- Featured Projects Section -->
+    <section class="space-y-6">
+      {{ partial "featured-projects.html" . }}
+    </section>
 
-  <!-- Tech Stack -->
-  {{ partial "tech-stack.html" . }}
+    <!-- Technologies -->
+    {{ partial "tech-stack.html" . }}
 
-  <!-- Featured Blog Posts -->
-  {{ partial "featured-blog-posts.html" . }}
+    <!-- Recent Blog Posts with Enhanced Design -->
+    {{ partial "featured-blog-posts.html" . }}
 
-  <!-- Testimonials -->
-  {{ partial "testimonials.html" . }}
-
-  <!-- Call to Action -->
-  {{ partial "call-to-action.html" . }}
-
+    <!-- Minimal Contact Section -->
+    {{ partial "call-to-action.html" . }}
+  </div>
 </div>
 {{ end }}

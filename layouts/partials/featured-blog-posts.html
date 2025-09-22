@@ -2,16 +2,13 @@
 {{- $posts = where $posts "Params.featured" "==" true }}
 {{- $posts = first 3 (sort $posts "Date" "desc") }}
 
-<section class="py-20 px-4">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl md:text-5xl font-bold text-neutral-900 dark:text-white mb-6">
-        Featured Articles
-      </h2>
-      <p class="text-xl text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto leading-relaxed">
-        Deep dives into web development, best practices, and the latest technologies shaping the digital landscape.
-      </p>
-    </div>
+<section class="space-y-12">
+  <div class="text-center space-y-6">
+    <h2>Latest from the Blog</h2>
+    <p class="max-w-3xl mx-auto">
+      Thoughts, tutorials, and insights on modern web development.
+    </p>
+  </div>
 
     {{- if $posts }}
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
@@ -72,15 +69,15 @@
       </article>
       {{- end }}
     </div>
-    
-    <div class="text-center mt-12">
-      <a href="/blog" class="btn-primary inline-flex items-center gap-3">
-        View All Articles
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
-          <path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"></path>
-        </svg>
-      </a>
-    </div>
+  
+  <div class="text-center">
+    <a href="/blog/" class="inline-flex items-center gap-2 px-6 py-3 text-lg rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-900 dark:text-gray-100 font-medium hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors duration-200">
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+        <path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,200H40V88H184Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"/>
+      </svg>
+      Read All Posts
+    </a>
+  </div>
     {{- else }}
     <div class="text-center py-16">
       <div class="w-24 h-24 mx-auto mb-6 rounded-full bg-neutral-100 dark:bg-neutral-800 flex items-center justify-center">

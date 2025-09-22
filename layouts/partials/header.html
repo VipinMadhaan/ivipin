@@ -1,17 +1,17 @@
 {{- $baseURL := $.Site.BaseURL }}
-<header class="fixed left-1/2 md:top-2 transform -translate-x-1/2 z-50 w-full max-w-3xl glass-header md:rounded-2xl transition-all duration-300 border-b-2 border-neutral-300/80 dark:border-neutral-800/80">
+<header id="site-header" class="fixed left-1/2 md:top-2 transform -translate-x-1/2 z-50 w-full max-w-3xl bg-white/80 dark:bg-neutral-900/80 hover:shadow-lg md:rounded-2xl backdrop-blur-lg transition-all duration-300 border-b-2 border-neutral-300/80 dark:border-neutral-800/80">
   <div class="relative">
     <div class="flex justify-center items-center px-2 md:px-6 py-2">
       <nav class="flex justify-between items-center gap-8 w-full text-sm md:text-base" role="navigation" aria-label="Main navigation">
         
         <!-- Logo/Brand -->
-        <a href="{{ $baseURL }}" class="flex items-center gap-2 justify-center hover:scale-105 transition-transform duration-200" aria-label="Go to homepage">
+        <a href="{{ $baseURL }}" class="flex items-center gap-2 justify-center" aria-label="Go to homepage">
           <div class="w-8 h-8 flex items-center justify-center">
             <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 256 256">
               <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.3l-48-40a8,8,0,0,1,0-12.3l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.3l48-40a8,8,0,0,0,0-12.3ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"></path>
             </svg>
           </div>
-          <span class="font-semibold">{{ with .Site.Params.brand }}{{ . }}{{ else }}{{ $.Site.Title }}{{ end }}</span>
+          <span>{{ with .Site.Params.brand }}{{ . }}{{ else }}Vipin Madhaan{{ end }}</span>
         </a>
 
         <!-- Desktop Navigation -->
@@ -102,7 +102,7 @@
        class="lg:hidden h-auto min-h-screen absolute left-0 top-full w-screen max-w-none overflow-hidden hidden"
        style="margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%)">
     <div class="m-4">
-      <div class="glass rounded-lg border border-neutral-200/60 dark:border-neutral-800/80 overflow-hidden shadow-2xl">
+      <div class="backdrop-blur bg-white/95 dark:bg-neutral-900/95 rounded-lg border border-neutral-200/60 dark:border-neutral-800/80 overflow-hidden shadow-2xl">
         <nav class="flex flex-col py-6 px-4" aria-label="Mobile navigation">
           
           <!-- Navigation Links with Enhanced Touch Targets -->
@@ -114,10 +114,23 @@
           <a href="{{ $url }}" 
              class="flex items-center gap-4 px-4 py-4 min-h-[44px] hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-lg transition-all duration-300 ease-in-out {{ if $active }}bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300{{ end }}"
              {{ if not (hasPrefix $url $baseURL) }}target="_blank" rel="noopener noreferrer"{{ end }}>
+            {{- if eq .Identifier "blog" }}
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
-              <!-- You can customize icons per menu item here -->
+              <path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM184,200H40V88H184Zm32-32H200V88a16,16,0,0,0-16-16H72V56H216Z"/>
+            </svg>
+            {{- else if eq .Identifier "projects" }}
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V87.11A15.13,15.13,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/>
+            </svg>
+            {{- else if eq .Identifier "about" }}
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
+              <path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/>
+            </svg>
+            {{- else }}
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
               <path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Z"></path>
             </svg>
+            {{- end }}
             <span>{{ .Name }}</span>
           </a>
           {{- end }}
@@ -128,7 +141,7 @@
           <!-- Mobile CTA -->
           {{- with .Site.Params.social.email }}
           <a href="mailto:{{ . }}" 
-             class="flex items-center justify-center gap-3 px-6 py-4 min-h-[48px] btn-primary rounded-lg">
+             class="flex items-center justify-center gap-3 px-6 py-4 min-h-[48px] bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors duration-300">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 256 256">
               <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path>
             </svg>
@@ -155,6 +168,25 @@ themeToggle.addEventListener('click', () => {
   const newTheme = html.classList.contains('dark') ? 'dark' : 'light';
   localStorage.setItem('theme', newTheme);
 });
+
+// Header scroll effect - matching devpy behavior
+const header = document.getElementById('site-header');
+let scrolled = false;
+
+const handleScroll = () => {
+  const isScrolled = window.scrollY > 8;
+  if (isScrolled !== scrolled) {
+    scrolled = isScrolled;
+    if (scrolled) {
+      header.classList.add('shadow-lg', 'scale-103');
+    } else {
+      header.classList.remove('shadow-lg', 'scale-103');
+    }
+  }
+};
+
+window.addEventListener('scroll', handleScroll, { passive: true });
+handleScroll(); // Check initial scroll position
 
 // Mobile menu functionality
 const mobileMenuToggle = document.getElementById('mobile-menu-toggle');

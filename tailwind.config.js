@@ -51,6 +51,11 @@ module.exports = {
         'scale-in': 'scale-in 0.2s ease-out',
         'fade-in': 'fade-in 0.3s ease-out',
       },
+      scale: {
+        '101': '1.01',
+        '102': '1.02',
+        '103': '1.03',
+      },
       keyframes: {
         'scale-in': {
           '0%': { transform: 'scale(0.95)', opacity: '0' },

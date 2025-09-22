@@ -1,11 +1,10 @@
 {{- $journey := site.Data.professional_journey }}
 
 <section class="space-y-8">
-  <div class="text-center space-y-4">
-    <h2 class="text-3xl lg:text-4xl font-bold text-neutral-900 dark:text-white">
-      Skills & Expertise
-    </h2>
-    <p class="text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl mx-auto">
+  <div class="text-center space-y-6">
+    <h2>Skills & Expertise</h2>
+
+    <p class="max-w-3xl mx-auto">
       Comprehensive technical expertise across modern web technologies,
       frameworks, and development practices.
     </p>
@@ -13,25 +12,26 @@
 
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {{- range $category, $skills := $journey.technologies }}
-    <div class="card-modern h-full">
-      <div class="p-6 space-y-4 text-center content-center items-center justify-center">
-        <div class="flex gap-2 mb-6 text-center content-center items-center justify-center">
-          <div class="flex items-center justify-center flex-shrink-0">
-            <svg class="w-6 h-6 text-primary-600" fill="currentColor" viewBox="0 0 256 256">
-              <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.3l-48-40a8,8,0,0,1,0-12.3l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.3l48-40a8,8,0,0,0,0-12.3ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"></path>
-            </svg>
+    <div class="h-full">
+      <div class="shadow shadow-black/10 transition-all duration-300 hover:scale-101 hover:shadow-xl backdrop-blur bg-white/30 dark:bg-black/5 bg-gradient-to-br from-white/30 via-white/90 to-white/30 dark:from-black/5 dark:via-black/15 dark:to-black/5 border border-gray-200 dark:border-gray-800 rounded-xl p-6 h-full">
+        <div class="space-y-4 text-center content-center items-center justify-center">
+          <div class="flex gap-2 mb-6 text-center content-center items-center justify-center">
+            <div class="flex items-center justify-center flex-shrink-0">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 256 256">
+                <path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.3l-48-40a8,8,0,0,1,0-12.3l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.3l48-40a8,8,0,0,0,0-12.3ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"></path>
+              </svg>
+            </div>
+            <h3 class="capitalize text-center content-center items-center justify-center">
+              {{ $category | replace "([A-Z])" " $1" }}
+            </h3>
           </div>
-          <h3 class="text-xl font-semibold text-neutral-900 dark:text-white capitalize text-center content-center items-center justify-center">
-            {{ $category | replace "([A-Z])" " $1" }}
-          </h3>
-        </div>
-        
-        <div class="flex flex-wrap gap-2 text-center content-center items-center justify-center">
-          {{- range $skills }}
-          <span class="px-3 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-300 rounded-md text-sm font-medium">
-            {{ . }}
-          </span>
-          {{- end }}
+          <div class="flex flex-wrap gap-2 text-center content-center items-center justify-center">
+            {{- range $skills }}
+            <span class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium ring-1 ring-inset ring-primary-500/20 bg-primary-50 dark:bg-primary-500/10 text-primary-700 dark:text-primary-300">
+              {{ . }}
+            </span>
+            {{- end }}
+          </div>
         </div>
       </div>
     </div>

@@ -110,7 +110,8 @@
   </div>
   {{- end }}
 
-  <!-- Navigation -->
+  <!-- Navigation (only for blog posts, not about page) -->
+  {{- if not (eq .Section "about") }}
   <nav class="mt-16 flex flex-col sm:flex-row justify-between items-start gap-8">
     {{- with .PrevInSection }}
     <a href="{{ .Permalink }}" class="group flex-1 text-left">
@@ -134,7 +135,7 @@
         <div class="flex items-center justify-end gap-3 mb-2 text-sm text-neutral-500 dark:text-neutral-400">
           <span>Next Post</span>
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 256">
-            <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+            <path d="M181.66,133.66l-80,80a8,8,0,1,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
           </svg>
         </div>
         <h3 class="font-semibold group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
@@ -144,6 +145,7 @@
     </a>
     {{- end }}
   </nav>
+  {{- end }}
 
 </article>
 {{ end }}
